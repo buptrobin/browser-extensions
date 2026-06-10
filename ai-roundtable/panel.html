@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>AI 圆桌</title>
+<link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <header>
+    <div class="title">AI 圆桌<span class="sub">你主持,他们讨论</span></div>
+    <div class="status">
+      <span class="dot" id="dot-claude"></span><span class="status-name">Claude</span>
+      <span class="dot" id="dot-chatgpt"></span><span class="status-name">ChatGPT</span>
+      <button id="btn-theme" title="切换白天/夜间模式">☀️</button>
+      <button id="btn-refresh" title="重新检测两个标签页">检测连接</button>
+    </div>
+  </header>
+
+  <main id="transcript" aria-live="polite"></main>
+
+  <section class="forward-tpl">
+    <label for="tpl">转发模板</label>
+    <input id="tpl" value="【{from} 的发言】&#10;{text}&#10;&#10;请针对以上发言给出你的回应。" />
+  </section>
+
+  <footer>
+    <div class="targets">
+      <label><input type="checkbox" id="to-claude" checked /> 发给 Claude</label>
+      <label><input type="checkbox" id="to-chatgpt" checked /> 发给 ChatGPT</label>
+    </div>
+    <div class="composer">
+      <textarea id="input" rows="3" placeholder="以主持人身份发言…(Ctrl+Enter 发送)"></textarea>
+      <button id="btn-send">发送</button>
+    </div>
+  </footer>
+
+  <script src="panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "AI 圆桌 (AI Roundtable)",
+  "version": "0.1.0",
+  "description": "在一个群聊面板里主持 Claude 与 ChatGPT 的讨论。消息经由你已登录的 claude.ai / chatgpt.com 标签页收发。",
+  "permissions": ["tabs", "storage", "scripting"],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "打开 AI 圆桌面板" },
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["relay-core.js", "cs-claude.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": ["relay-core.js", "cs-chatgpt.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
